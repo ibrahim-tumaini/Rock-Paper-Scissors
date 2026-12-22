@@ -1,7 +1,3 @@
-let humanScore = 0;
-let computerScore = 0;
-
-
 let getComputerChoice = () => {
     let rand = Math.random();
     if(rand < 0.33) return "rock";
@@ -11,29 +7,64 @@ let getComputerChoice = () => {
 
 let getHumanChoice = () => prompt("Enter choice: ");
 
-let playRound = (humanChoice, computerChoice) => {
-    humanChoice = humanChoice.toLowerCase();
-    if(humanChoice == "rock" && computerChoice == "scissors" ||
-        humanChoice == "paper" && computerChoice == "rock" ||
-        humanChoice == "scissors" && computerChoice == "paper"
-    ){
-        humanScore++;
-        return `Human: ${humanChoice}, Computer: ${computerChoice}\n
-            You win! ${humanChoice} beats ${computerChoice}`;
-    }
-    else if(humanChoice == "rock" && computerChoice == "paper" || 
-        humanChoice == "paper" && computerChoice == "scissors" ||
-        humanChoice == "scissors" && computerChoice == "rock"
-    ){
-        computerScore++;
-        return `Human: ${humanChoice}, Computer: ${computerChoice}\n
-            You Lose! ${computerChoice} beats ${humanChoice}`;
-    }
-    else return `Human: ${humanChoice}, Computer: ${computerChoice}\n
-        You Draw!`;
-};
-
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
-console.log(playRound(humanSelection, computerSelection));
+let playGame = () => {
+
+    let humanScore = 0;
+    let computerScore = 0;
+
+    let playRound = (humanChoice, computerChoice) => {
+        
+        humanChoice = humanChoice.toLowerCase();
+        
+        if(humanChoice == "rock" && computerChoice == "scissors" ||
+            humanChoice == "paper" && computerChoice == "rock" ||
+            humanChoice == "scissors" && computerChoice == "paper"
+        ){
+            return "human";
+        } else if(humanChoice == "rock" && computerChoice == "paper" || 
+            humanChoice == "paper" && computerChoice == "scissors" ||
+            humanChoice == "scissors" && computerChoice == "rock"
+        ){
+            return "computer";
+        } else {
+            return "draw";
+        }
+    };
+
+    let updateScore = (winner) => {
+        
+        if(winner == "human") humanScore++;
+        
+        if(winner == "computer") computerScore++;
+    };
+
+    let displayResults = (winner) => {
+
+        if (winner == "human"){
+            console.log("You win!");
+            console.log(`${humanSelection} beats ${computerSelection}`);
+        } else if (winner == "computer"){
+            console.log("You lose!");
+            console.log(`${computerSelection} beats ${humanSelection}`);
+        } else {
+            console.log("It's a draw!");
+            console.log(`${humanSelection} equals ${computerSelection}`);
+        }
+
+        console.log(`Human Score: ${humanScore}`);
+
+        console.log(`Computer Score: ${computerScore}`);
+
+    };
+
+    let result = playRound(humanSelection, computerSelection);
+
+    updateScore(result);
+
+    displayResults(result);
+};
+
+console.log(playGame());
