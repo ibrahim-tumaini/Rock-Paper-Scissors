@@ -57,7 +57,7 @@ let playGame = () => {
     };
 
     for(let i=1; i<=5 ; i++){
-
+        console.log("--------------------")
         console.log(`Round ${i}`);
         console.log("--------------------");
 
@@ -67,7 +67,7 @@ let playGame = () => {
         let result = playRound(humanSelection, computerSelection);
 
         updateScore(result);
-        displayResults(result);
+        displayResults(result, humanSelection, computerSelection);
     }
 };
 
